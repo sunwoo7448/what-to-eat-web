@@ -123,7 +123,7 @@ export function App() {
   // 평상시(세로 스크롤 중 포함)에는 'auto'로 해제해 웹뷰 합성 레이어 부담을 줄입니다.
   const isPagerAnimating = tabSwipe.isDragging || tabSwipe.isTransitioning;
   const pagerPanelClass =
-    'h-full w-1/3 shrink-0 overflow-x-hidden overflow-y-auto overscroll-x-contain overscroll-y-contain';
+    'no-scrollbar h-full w-1/3 shrink-0 overflow-x-hidden overflow-y-auto overscroll-x-contain overscroll-y-contain';
 
   /** GPS 실패/권한 거부/타임아웃: 최근 위치 → 없으면 의정부역 순으로 대체합니다. */
   const applyGpsFailure = useCallback(() => {

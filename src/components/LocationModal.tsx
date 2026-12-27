@@ -110,7 +110,7 @@ export function LocationModal({
         }}
       >
         <div
-          className="max-h-[85%] w-full max-w-sm overflow-y-auto rounded-2xl border border-line bg-card p-5"
+          className="no-scrollbar max-h-[85%] w-full max-w-sm overflow-y-auto rounded-2xl border border-line bg-card p-5"
           onClick={(event) => event.stopPropagation()}
         >
           <div className="mb-4 flex items-start justify-between">

@@ -97,7 +97,7 @@ export function CategoryModal({
         aria-labelledby="category-modal-title"
       >
         <div
-          className="flex max-h-[88%] w-full max-w-md animate-sheet-up flex-col rounded-t-2xl bg-card safe-pb"
+          className="no-scrollbar flex max-h-[88%] w-full max-w-md animate-sheet-up flex-col rounded-t-2xl bg-card safe-pb"
           onClick={(event) => event.stopPropagation()}
         >
           <div className="flex justify-center pt-3 pb-1">

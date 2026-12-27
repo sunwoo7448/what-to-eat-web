@@ -49,7 +49,7 @@ export function DetailSheet({ restaurant, isKept, onClose, onToggleKeep }: Detai
       aria-labelledby="detail-sheet-title"
     >
       <div
-        className="max-h-[92%] w-full max-w-md animate-sheet-up overflow-y-auto rounded-t-2xl bg-card safe-pb"
+        className="no-scrollbar max-h-[92%] w-full max-w-md animate-sheet-up overflow-y-auto rounded-t-2xl bg-card safe-pb"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex justify-center bg-card pt-2.5 pb-1.5">

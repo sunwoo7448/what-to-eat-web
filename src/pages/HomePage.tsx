@@ -482,7 +482,7 @@ function KeepStorageSheet({
         aria-labelledby="keep-sheet-title"
       >
         <div
-          className="flex max-h-[82%] w-full max-w-md animate-sheet-up flex-col rounded-t-2xl bg-card safe-pb"
+          className="no-scrollbar flex max-h-[82%] w-full max-w-md animate-sheet-up flex-col rounded-t-2xl bg-card safe-pb"
           onClick={(event) => event.stopPropagation()}
         >
           <div className="flex justify-center pt-3 pb-1">
