@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* ===== 디자인 토큰 → Tailwind 유틸리티 매핑 =====
+   :root(라이트)와 @media (prefers-color-scheme: dark)(다크)의 CSS 변수를 그대로 참조하므로
+   OS 테마가 바뀌면 모든 화면(홈·릴스·밸런스·룰렛·시트·모달·오프닝)이 자동으로 전환됩니다. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-line: var(--border);
+  --color-divider: var(--divider);
+  --color-ink: var(--text);
+  --color-ink-sub: var(--text-sub);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-heart: var(--heart);
+  --color-heart-soft: var(--heart-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+}
+
+/* ===== 라이트 모드(기본) — 당근·배민·캐치테이블 감성의 정갈한 톤 ===== */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --divider: #eceef2;
+  --text: #111827;
+  --text-sub: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff1e8;
+  --accent-ink: #c2410c;
+  --heart: #e11d48;
+  --heart-soft: #ffe4e6;
+  --warn-soft: #fffbeb;
+  --warn-ink: #92400e;
+  --info-soft: #eff6ff;
+  --info-ink: #1d4ed8;
+  /* 데스크톱 프레젠테이션 배경(폰 프레임 바깥) */
+  --stage-bg: #e9ecf1;
+}
+
+/* ===== 다크 모드 — 눈 편한 차분한 상용 다크 ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --surface: #1a1c1f;
+    --card: #1a1c1f;
+    --border: #2a2d32;
+    --divider: #24262a;
+    --text: #f3f4f6;
+    --text-sub: #9ca3af;
+    --text-muted: #6b7280;
+    --accent: #f97316;
+    --accent-hover: #fb923c;
+    --accent-soft: rgba(249, 115, 22, 0.14);
+    --accent-ink: #fdba74;
+    --heart: #fb7185;
+    --heart-soft: rgba(251, 113, 133, 0.16);
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-ink: #fcd34d;
+    --info-soft: rgba(59, 130, 246, 0.14);
+    --info-ink: #93c5fd;
+    --stage-bg: #07080a;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family:
+      'Pretendard',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Noto Sans KR',
+      sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heart-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(-12deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(4deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68%) scale(1.35) rotate(0deg);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 180ms ease-out;
+}
+
+.animate-heart-burst {
+  animation: heart-burst 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ===== 오프닝 스플래시 — 담백한 미니멀 로딩 =====
+   회전은 SplashScreen.tsx의 requestAnimationFrame 루프가 매 프레임 transform을 직접 갱신합니다.
+   (CSS @keyframes·prefers-reduced-motion에 영향받지 않아 어떤 웹뷰에서도 일정하게 돕니다.) */
+.splash-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  will-change: transform;
+}
+
+/* ===== 데스크톱 프레젠테이션용 폰 프레임 =====
+   - 모바일(<640px): 100% 전체 화면(프레임·테두리 없음)
+   - PC(>=640px): 화면 가운데에 세로형 폰 프레임(약 400px 폭)으로 표시
+   - .app-frame의 transform이 fixed 자손(하단바·시트·모달·스플래시)의 기준을
+     뷰포트가 아니라 프레임으로 바꿔, PC 모니터 전체로 퍼지지 않게 합니다. */
+.app-stage {
+  min-height: 100dvh;
+}
+
+.app-frame {
+  transform: translateZ(0);
+}
+
+@media (min-width: 640px) {
+  html,
+  body {
+    background-color: var(--stage-bg);
+  }
+
+  .app-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.1), transparent 55%),
+      var(--stage-bg);
+  }
+
+  .app-frame {
+    width: 400px;
+    max-width: 400px;
+    height: min(860px, calc(100dvh - 40px));
+    border: 1px solid var(--border);
+    border-radius: 38px;
+    box-shadow:
+      0 28px 70px rgba(15, 23, 42, 0.22),
+      0 4px 14px rgba(15, 23, 42, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .app-frame {
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.55),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+}
